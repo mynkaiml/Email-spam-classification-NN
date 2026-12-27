@@ -1,176 +1,29 @@
-# 📧 Email Spam Classification using Neural Networks
+# Email spam classification
 
-## Overview
+[Open the notebook](Email_classification.ipynb) to follow an email from raw text to a spam probability. I used NLTK for text preprocessing, scikit-learn for TF-IDF and Keras for the classifier.
 
-This project focuses on building an Email Spam Classification system using a Neural Network.
+## Data and setup
 
-The goal is to classify emails into:
+Place `spam_Emails_data.csv` beside the notebook. The dataset is external. It needs a `text` column and a `label` column containing `Ham` or `Spam`. After dropping rows with missing text, the saved run contains 102,159 ham messages and 91,691 spam messages.
 
-* Spam
-* Ham (Legitimate Email)
-
-The project combines basic Exploratory Data Analysis (EDA), text preprocessing, TF-IDF vectorization, and a feedforward Neural Network for binary classification.
-
----
-
-## Dataset
-
-Dataset Used:
-
-**190K+ Spam/Ham Email Dataset**
-
-The dataset contains approximately:
-
-* 102,159 Ham emails
-* 91,691 Spam emails
-
-Due to GitHub file size limitations, the dataset is not included in this repository.
-
----
-
-## Project Workflow
-
-```text
-Email Data
-    ↓
-Data Cleaning
-    ↓
-Exploratory Data Analysis
-    ↓
-Text Preprocessing
-    ↓
-TF-IDF Vectorization
-    ↓
-Neural Network
-    ↓
-Spam / Ham Prediction
+```bash
+python -m pip install jupyterlab numpy pandas matplotlib seaborn nltk scikit-learn tensorflow
+python -m nltk.downloader punkt punkt_tab stopwords
+python -m jupyterlab
 ```
 
----
+**Memory use.** The notebook converts 5,000 TF-IDF features to a dense array. At the full dataset size this array alone takes about 7.2 GiB with 64-bit floats. To explore the steps on a laptop, start with a smaller sample after loading the CSV.
 
-## Exploratory Data Analysis
+## How it works
 
-Performed:
+1. Inspect the class balance and compare message lengths.
+2. Lowercase and tokenize the text, remove stop words and apply Porter stemming.
+3. Convert cleaned messages into TF-IDF vectors.
+4. Train a dense network with 128, 64 and 32 hidden units and a sigmoid output.
+5. Use a probability threshold of 0.5 and inspect precision, recall and F1 for spam.
 
-* Missing Value Analysis
-* Class Distribution Analysis
-* Character Count Analysis
-* Word Count Analysis
-* Sentence Count Analysis
+## Reading the results
 
-Example Features:
+The current notebook fits the TF-IDF vocabulary before splitting the data. That lets the test messages influence the features. For a clean evaluation, split the messages first, fit the vectorizer on the training set and use only `transform` on the test set.
 
-* Character Count
-* Word Count
-* Sentence Count
-
----
-
-## Text Preprocessing
-
-Implemented:
-
-* Lowercase Conversion
-* Tokenization
-* Stopword Removal
-* Stemming using Porter Stemmer
-
----
-
-## Feature Extraction
-
-TF-IDF (Term Frequency - Inverse Document Frequency) was used to convert textual data into numerical vectors suitable for Neural Network training.
-
----
-
-## Neural Network Architecture
-
-```text
-Input Layer
-      ↓
-Dense (128, ReLU)
-      ↓
-Dense (64, ReLU)
-      ↓
-Dense (32, ReLU)
-      ↓
-Dense (1, Sigmoid)
-```
-
-Loss Function:
-
-* Binary Cross Entropy
-
-Optimizer:
-
-* Adam
-
-Evaluation Metric:
-
-* Accuracy
-
----
-
-## Technologies Used
-
-* Python
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* NLTK
-* Scikit-Learn
-* TensorFlow / Keras
-
----
-
-## Computational Notes
-
-This dataset contains nearly 190,000 emails.
-
-TF-IDF vectorization and Neural Network training required significant memory resources during experimentation. The project provided practical experience in handling larger NLP datasets and highlighted the importance of memory-efficient preprocessing techniques.
-
----
-
-## Learning Notes
-
-This project was primarily focused on:
-
-* Basic EDA
-* Text preprocessing fundamentals
-* TF-IDF vectorization
-* Neural Network implementation
-
-I have not yet completed a dedicated NLP learning path. This project was built as an early exploration of NLP concepts while focusing mainly on data analysis and Neural Network modeling.
-
-Future NLP topics planned:
-
-* Word Embeddings
-* Word2Vec
-* GloVe
-* RNNs
-* LSTMs
-* Transformers
-* BERT
-* Modern NLP Architectures
-
----
-
-## Future Improvements
-
-* Hyperparameter Tuning
-* Model Comparison (Logistic Regression, Random Forest, XGBoost)
-* Streamlit Web Application
-* Model Deployment
-* Advanced NLP Techniques
-* Transformer-Based Models
-
----
-
-## Author
-
-Manvendra Singh Chouhan
-
-AI/ML Engineering Student
-
-Exploring Machine Learning, Deep Learning, Computer Vision, and NLP.
+For a simpler text classifier, see the [SMS spam exercise](https://github.com/mynkaiml/CODSOFT/tree/main/Spam-Detection).
